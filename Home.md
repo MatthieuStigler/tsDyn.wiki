@@ -1,5 +1,7 @@
 # Package tsDyn: Wiki
 
+[FAQ page](https://github.com/MatthieuStigler/tsDyn/wiki/FAQ)
+
 tsDyn is a R package for modelling non-linear time series. It features following models:
 
 ## Univariate models:
