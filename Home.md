@@ -1,6 +1,6 @@
 # Package tsDyn: Wiki
 
-[FAQ page](https://github.com/MatthieuStigler/tsDyn/wiki/FAQ)
+Questions? Look at the small [FAQ page](https://github.com/MatthieuStigler/tsDyn/wiki/FAQ)       or on the archive of the [Mailing list](https://groups.google.com/forum/?fromgroups#!forum/tsdyn), where you can also ask directly. 
 
 tsDyn is a R package for modelling non-linear time series. It features following models:
 
