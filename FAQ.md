@@ -6,7 +6,7 @@
 ### 1. Are generalized impulse functions (GIRF) available in tsDyn?
 No, tsDyn does NOT provide generalised impulse response functions, altough it does provide standard impulse response functions (IRF) for the linear VAR/VECM only, building on the functions from package vars/urca, see [**irf()**] (http://finzi.psych.upenn.edu/R/library/tsDyn/html/irf.html). 
 
-Several people have been asking for this functionality, and this has been discussed multiple time on the mailing list, see for example: [this thread] (http://groups.google.com/group/tsdyn/t/5c517a94a3a3ab0c).  In brief, it should not be too difficult to do it with the existing functions, since tsDyn already implements a [**TVECM.sim()**] (http://finzi.psych.upenn.edu/R/library/tsDyn/html/TVECM.sim.html) and **TVECM.boot()** functions. 
+Several people have been asking for this functionality, and this has been discussed multiple time on the mailing list, see for example: [this thread] (http://groups.google.com/group/tsdyn/t/5c517a94a3a3ab0c).  In brief, it should not be too difficult to do it with the existing functions, since tsDyn already implements a [**TVECM.sim()**] (http://finzi.psych.upenn.edu/R/library/tsDyn/html/TVECM.sim.html) function. 
 
 Besides of this, doing regime-specific IRF should be quite simple, by estimating a TVECM, extracting the regimes, estimating linear models on each regime and using [**irf()**] (http://finzi.psych.upenn.edu/R/library/tsDyn/html/irf.html). See also [this thread] (https://groups.google.com/forum/?fromgroups#!searchin/tsdyn/araujo/tsdyn/XFF6lKOjqww/F3KtFKxm9SUJ) on the mailing list.
 
