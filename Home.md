@@ -38,4 +38,4 @@ tsDyn is a R package for modelling non-linear time series. It features following
 The code is hosted on Matthieu's github, see https://github.com/MatthieuStigler/tsDyn/. And some cases, you will be interested in the development version, which is hosted under the branch Dev94: https://github.com/MatthieuStigler/tsDyn/tree/Dev94. To install from Dev94, do (will need to install Rtools on Windows):
 
     library(devtools)
-    install_github("tsDyn", ref="Dev94", username="MatthieuStigler", subdir="tsDyn")  
+    install_github("MatthieuStigler/tsDyn", ref="Dev94", subdir="tsDyn")  
