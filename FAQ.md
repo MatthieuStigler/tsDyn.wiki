@@ -3,6 +3,7 @@
 1. Are generalized impulse functions (GIRF) available in tsDyn?
 2. Can tsDyn estimate a TVEM with more than two variables?
 3. How to conduct hypothesis tests on the parameters for SETAR/LSTAR?
+4. Why can't I estimate two VAR to get the same results as a TVAR?
 
 ### 1. Are generalized impulse functions (GIRF) available in tsDyn?
 No, tsDyn does NOT provide generalised impulse response functions, although it does provide standard impulse response functions (IRF) for the linear VAR/VECM only, building on the functions from package vars/urca, see [**irf()**] (http://finzi.psych.upenn.edu/R/library/tsDyn/html/irf.html). 
@@ -86,7 +87,73 @@ linearHypothesis(lst, H_lst)
 ```
 
 
+### 4. Why can't I estimate two VAR to get the same results as a TVAR?
 
+Is it possible, with a given threshold, to split yourself the sample, estimate a VAR on the two sub-samples, and get the same result as TVAR? Actually, no... the fact is that if you split the sample, you will feed the VAR()/LineVar() the data, and they will create the lags. However, they will take as lags only values from the same regime (t-1 among regime 1) while the TVAR takes t-1 among the whole sample. 
+
+In other words, a TVAR estimates:
+  $$Y_T =  A + B^1 Y_{t-1} D + B^2 Y_{t-1} (1-D)  + \epsilon, \qquad D= 1(Y_{t-1}>\gamma)$$
+  
+While a two-sample approach estimates something like:
+  $$Y_T =  A + B^1 D Y_{\max(t|t\in D) -1} + B^1 (1-D) Y_{\max(t|t\in (1-D)) -1}  + \epsilon $$
+  
+This implies that the idea of running regime-specific IRF is actually not feasible. 
+
+If you want to re-estimate a regime, you need to retrieve the data from the TVAR, and feed it directly with the right lags into the lm() function:
+
+
+```r
+library(tsDyn)
+data(zeroyld)
+model_TVAR = TVAR(zeroyld, lag=1, gamma = 6, plot=FALSE, trace=FALSE)
+
+
+## Retrieve data matrix with lags:
+dataTVAR <- as.data.frame(model_TVAR$model)
+dataTVAR$regime <-regime(model_TVAR)
+
+## reconstruct?
+dataReg_Reg2 = subset(dataTVAR, regime!=1, 1:2)
+
+VAR_reg2_FALSE <- lineVar(dataReg_Reg2, lag = 1)
+dtTVAR <- as.matrix(dataTVAR)
+VAR_reg2_TRUE <- lm(dtTVAR[,1:2]~dtTVAR[,3:5]-1)
+
+## Compre which is right?
+coef(model_TVAR)$Bdown
+```
+
+```
+##                     Intercept short.run -1 long.run -1
+## Equation short.run -0.0448517    1.0515522 -0.03920948
+## Equation long.run  -0.1492237    0.1492248  0.87862856
+```
+
+```r
+coef(VAR_reg2_FALSE)
+```
+
+```
+##                    Intercept short.run -1 long.run -1
+## Equation short.run 0.2084998   0.95361865  0.02560659
+## Equation long.run  0.2497991   0.02542565  0.94217990
+```
+
+```r
+t(coef(VAR_reg2_TRUE))
+```
+
+```
+##           dtTVAR[, 3:5]L Intercept dtTVAR[, 3:5]L short.run -1
+## short.run               -0.0448517                   1.0515522
+## long.run                -0.1492237                   0.1492248
+##           dtTVAR[, 3:5]L long.run -1
+## short.run                -0.03920948
+## long.run                  0.87862856
+```
+  
+  
+  
 
 
   [Shagi]: http://ideas.repec.org/a/kap/iecepo/v8y2011i4p341-362.html        "El-Shagi, (2011) An evolutionary algorithm for the estimation of threshold vector error correction models, International Economics and Economic Policy, Springer, vol. 8(4), pages 341-362, December"
