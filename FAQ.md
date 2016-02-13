@@ -2,6 +2,7 @@
 
 1. Are generalized impulse functions (GIRF) available in tsDyn?
 2. Can tsDyn estimate a TVEM with more than two variables?
+3. How to conduct hypothesis tests on the parameters for SETAR/LSTAR?
 
 ### 1. Are generalized impulse functions (GIRF) available in tsDyn?
 No, tsDyn does NOT provide generalised impulse response functions, although it does provide standard impulse response functions (IRF) for the linear VAR/VECM only, building on the functions from package vars/urca, see [**irf()**] (http://finzi.psych.upenn.edu/R/library/tsDyn/html/irf.html). 
