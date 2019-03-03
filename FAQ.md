@@ -20,6 +20,7 @@ No, the function TVECM is restricted to two variables only. This is due to the f
 When the package was initially written, notation for univariate models was: 
 
 ![f2]
+
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=X_{t+s}=f(X_t,X_{t-d},\ldots,X_{t-(m-1)d};\theta)+\epsilon_{t+s}
 
 Note that the left-hand-side variable is t+s, while the left-hand-side has time t. In that notation, using a lag 1 in a threshold auto-regression corresponds to setting a value of `thDelay= 0`. 
