@@ -2,18 +2,36 @@
 
 1. Are generalized impulse functions (GIRF) available in tsDyn?
 2. Can tsDyn estimate a TVEM with more than two variables?
-3. How to conduct hypothesis tests on the parameters for SETAR/LSTAR?
-4. Why can't I estimate two VAR to get the same results as a TVAR?
+3. What does the warning *the thDelay values do not correspond to the univariate implementation in tsdyn* mean?
+4. How to conduct hypothesis tests on the parameters for SETAR/LSTAR?
+5. Why can't I estimate two VAR to get the same results as a TVAR?
 
 ### 1. Are generalized impulse functions (GIRF) available in tsDyn?
-No, tsDyn does NOT provide generalised impulse response functions, although it does provide standard impulse response functions (IRF) for the linear VAR/VECM only, building on the functions from package vars/urca, see [**irf()**] (http://finzi.psych.upenn.edu/R/library/tsDyn/html/irf.html). 
+~~No, tsDyn does NOT provide generalised impulse response functions, although it does provide standard impulse response functions (IRF) for the linear VAR/VECM only, building on the functions from package vars/urca, see [**irf()**] (http://finzi.psych.upenn.edu/R/library/tsDyn/html/irf.html).~~
 
-However, this has been long discussed on the mailing list ( [see post] (http://groups.google.com/group/tsdyn/t/5c517a94a3a3ab0c)), and there exists now a external user-written code: https://github.com/MatthieuStigler/tsDyn_GIRF/blob/master/README.md
+~~However, this has been long discussed on the mailing list ( [see post] (http://groups.google.com/group/tsdyn/t/5c517a94a3a3ab0c)), and there exists now a external user-written code: https://github.com/MatthieuStigler/tsDyn_GIRF/blob/master/README.md~~
 
+Yes, on the next version coming very soon, GIRF are available. See function `GIRF()`, and the details
 ### 2. Can tsDyn estimate a TVEM with more than two variables?
 No, the function TVECM is restricted to two variables only. This is due to the fact that with already two variables, a two-dimensional grid search is done over the threshold and cointegrating values. If there were more than two variables, the search would have to be done over more cointegrating values, which would increase too much the dimension of the grid. People interested in using more than two variables should look at the work of [Seo (2011)] [Seo], as well as [El Shagi (2011)] [Shagi]
 
-### 3. How to conduct hypothesis tests on the parameters for SETAR/LSTAR?
+### 3. What does the warning *the thDelay values do not correspond to the univariate implementation in tsdyn* mean?
+
+When the package was initially written, notation for univariate models was: 
+
+![f2]
+[f2]: http://chart.apis.google.com/chart?cht=tx&chl=X_{t+s}=f(X_t,X_{t-d},\ldots,X_{t-(m-1)d};\theta)+\epsilon_{t+s}
+
+Note that the left-hand-side variable is t+s, while the left-hand-side has time t. In that notation, using a lag 1 in a threshold auto-regression corresponds to setting a value of `thDelay= 0`. 
+
+In the multivariate models on the other side, the notation uses t on the LHS and t-1 on the RHS. In that case, a lag 1 in a multivariate threshold auto-regression is obtained with: `thDelay= 1`. 
+
+This is what the message *the thDelay values do not correspond to the univariate implementation in tsdyn* reminds. 
+
+
+
+
+### 4. How to conduct hypothesis tests on the parameters for SETAR/LSTAR?
 For both models, you can simply use the *linearHypothesis* from package *car*. Note however that for SETAR, you cannot do any test on the threshold parameters. 
 
 
@@ -81,7 +99,7 @@ linearHypothesis(lst, H_lst)
 ```
 
 
-### 4. Why can't I estimate two VAR to get the same results as a TVAR?
+### 5. Why can't I estimate two VAR to get the same results as a TVAR?
 
 Is it possible, with a given threshold, to split yourself the sample, estimate a VAR on the two sub-samples, and get the same result as TVAR? Actually, no... the fact is that if you split the sample, you will feed the VAR()/LineVar() the data, and they will create the lags. However, they will take as lags only values from the same regime (t-1 among regime 1) while the TVAR takes t-1 among the whole sample. 
 
@@ -152,3 +170,5 @@ t(coef(VAR_reg2_TRUE))
 
   [Shagi]: http://ideas.repec.org/a/kap/iecepo/v8y2011i4p341-362.html        "El-Shagi, (2011) An evolutionary algorithm for the estimation of threshold vector error correction models, International Economics and Economic Policy, Springer, vol. 8(4), pages 341-362, December"
   [Seo]: http://ideas.repec.org/a/cup/etheor/v27y2011i02p201-234_00.html    "Seo (2011) Estimation Of Nonlinear Error Correction Models, Econometric Theory, Cambridge University Press, vol. 27(02), pages 201-234, April"
+
+
