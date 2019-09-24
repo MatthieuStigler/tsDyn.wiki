@@ -5,6 +5,7 @@
 3. What does the warning *the thDelay values do not correspond to the univariate implementation in tsdyn* mean?
 4. How to conduct hypothesis tests on the parameters for SETAR/LSTAR?
 5. Why can't I estimate two VAR to get the same results as a TVAR?
+6. What if I want instead a threshold model including only an external variable, not lags as in SETAR?
 
 ### 1. Are generalized impulse functions (GIRF) available in tsDyn?
 ~~No, tsDyn does NOT provide generalised impulse response functions, although it does provide standard impulse response functions (IRF) for the linear VAR/VECM only, building on the functions from package vars/urca, see [**irf()**] (http://finzi.psych.upenn.edu/R/library/tsDyn/html/irf.html).~~
@@ -165,6 +166,9 @@ t(coef(VAR_reg2_TRUE))
 ## long.run                  0.87862856
 ```
   
+### 6. What if I want instead a threshold model including only an external variable, not lags as in SETAR?
+
+Model where we look at the effect of external variables (instead of lags as in the SETAR) are referred to as *threshold regression*, *segmented regression*, or *piecewise regression*. They are not available in package `tsDyn`, but a separate package in development offers some of these functionalities: `seglm` https://github.com/MatthieuStigler/seglm
   
   
 
